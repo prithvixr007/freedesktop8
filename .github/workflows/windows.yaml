@@ -9,7 +9,7 @@ jobs:
     runs-on: windows-latest
     env:
       NGROK_TOKEN: 3NuzJwVsgUutsgjwah4jXCBt0Az_7rq2vDJu5mGggAZf6finE
-      RDP_PASSWORD: hegotslayed
+      RDP_PASSWORD: bhavanaC@1982
     steps:
     - uses: actions/checkout@v7
     - name: Set up RDP
