@@ -14,8 +14,8 @@ jobs:
     - uses: actions/checkout@v7
     - name: Set up RDP
       run: |
-        Invoke-WebRequest https://equinox.io -OutFile ngrok.zip
-        Expand-Archive -Path ngrok.zip -DestinationPath C:\Desktop\
+        Invoke-WebRequest -Uri "https://equinox.io" -OutFile "ngrok.zip"
+        Expand-Archive -Path "ngrok.zip" -DestinationPath "C:\Desktop\" -Force
         C:\Desktop\ngrok.exe config add-authtoken $Env:NGROK_TOKEN
         Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -Value 0
         Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
