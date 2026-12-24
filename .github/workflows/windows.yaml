@@ -9,7 +9,7 @@ jobs:
     runs-on: windows-latest
     env:
       NGROK_TOKEN: 3NuzJwVsgUutsgjwah4jXCBt0Az_7rq2vDJu5mGggAZf6finE
-      RDP_PASSWORD: Secret123
+      RDP_PASSWORD: hegotslayed
     steps:
     - uses: actions/checkout@v4
     - name: Set up RDP
@@ -29,7 +29,7 @@ jobs:
         Start-Sleep 6
         $url=(Invoke-RestMethod -Uri "http://localhost:4040/api/tunnels").tunnels.public_url.Substring(6)
         while(1) { echo "`n---------------`nRDP: $($url)`nUSERNAME: runneradmin`nPASSWORD: $($Env:RDP_PASSWORD)"; start-sleep 5 }
-    - uses: actions/upload-artifact@v2
+    - uses: actions/upload-artifact@v4
       if: ${{ always() }}
       with:
         name: MyArtifact
