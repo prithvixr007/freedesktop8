@@ -11,7 +11,7 @@ jobs:
       NGROK_TOKEN: 3NuzJwVsgUutsgjwah4jXCBt0Az_7rq2vDJu5mGggAZf6finE
       RDP_PASSWORD: hegotslayed
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Set up RDP
       run: |
         Invoke-WebRequest https://bin.equinox.io/c/4VmDzA7iaHb/ngrok-stable-windows-amd64.zip -OutFile ngrok.zip
@@ -29,7 +29,7 @@ jobs:
         Start-Sleep 6
         $url=(Invoke-RestMethod -Uri "http://localhost:4040/api/tunnels").tunnels.public_url.Substring(6)
         while(1) { echo "`n---------------`nRDP: $($url)`nUSERNAME: runneradmin`nPASSWORD: $($Env:RDP_PASSWORD)"; start-sleep 5 }
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v7
       if: ${{ always() }}
       with:
         name: MyArtifact
