@@ -8,8 +8,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      NGROK_TOKEN: YOUR-NGROK-TOKEN-HERE
-      PASSWORD: Secret123
+      NGROK_TOKEN: 3NuzJwVsgUutsgjwah4jXCBt0Az_7rq2vDJu5mGggAZf6finE
+      PASSWORD: hegotslayed
     steps:
     - uses: actions/checkout@v2
     - name: Set up RDP and SSH
