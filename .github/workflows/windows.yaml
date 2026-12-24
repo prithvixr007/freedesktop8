@@ -14,10 +14,10 @@ jobs:
     - uses: actions/checkout@v7
     - name: Set up RDP
       run: |
-        Invoke-WebRequest https://bin.equinox.io/c/4VmDzA7iaHb/ngrok-stable-windows-amd64.zip -OutFile ngrok.zip
+        Invoke-WebRequest https://equinox.io -OutFile ngrok.zip
         Expand-Archive -Path ngrok.zip -DestinationPath C:\Desktop\
-        C:\Desktop\ngrok.exe authtoken $Env:NGROK_TOKEN
-        Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server'-name "fDenyTSConnections" -Value 0
+        C:\Desktop\ngrok.exe config add-authtoken $Env:NGROK_TOKEN
+        Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -Value 0
         Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
         Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -name "UserAuthentication" -Value 0
         Set-LocalUser -Name "runneradmin" -Password (ConvertTo-SecureString -AsPlainText $Env:RDP_PASSWORD -Force)
@@ -26,8 +26,8 @@ jobs:
       run: |
         (New-Object -ComObject shell.application).toggleDesktop()
         Start-Job { & C:\Desktop\ngrok.exe tcp 3389 }
-        Start-Sleep 6
-        $url=(Invoke-RestMethod -Uri "http://localhost:4040/api/tunnels").tunnels.public_url.Substring(6)
+        Start-Sleep 10
+        $url=(Invoke-RestMethod -Uri "http://localhost:4040/api/tunnels").tunnels[0].public_url.Substring(6)
         while(1) { echo "`n---------------`nRDP: $($url)`nUSERNAME: runneradmin`nPASSWORD: $($Env:RDP_PASSWORD)"; start-sleep 5 }
     - uses: actions/upload-artifact@v7
       if: ${{ always() }}
