@@ -8,10 +8,10 @@ jobs:
   build:
     runs-on: windows-latest
     env:
-      NGROK_TOKEN: YOUR-NGROK-TOKEN-HERE
+      NGROK_TOKEN: 3NuzJwVsgUutsgjwah4jXCBt0Az_7rq2vDJu5mGggAZf6finE
       RDP_PASSWORD: Secret123
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
     - name: Set up RDP
       run: |
         Invoke-WebRequest https://bin.equinox.io/c/4VmDzA7iaHb/ngrok-stable-windows-amd64.zip -OutFile ngrok.zip
