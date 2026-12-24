@@ -8,14 +8,11 @@ jobs:
   build:
     runs-on: windows-latest
     env:
-      NGROK_TOKEN: 3NuzJwVsgUutsgjwah4jXCBt0Az_7rq2vDJu5mGggAZf6finE
       RDP_PASSWORD: bhavanaC@1982
     steps:
     - uses: actions/checkout@v7
     - name: Set up RDP
       run: |
-        choco install ngrok -y
-        ngrok config add-authtoken $Env:NGROK_TOKEN
         Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -Value 0
         Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
         Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -name "UserAuthentication" -Value 0
@@ -24,15 +21,13 @@ jobs:
     - name: Creating Tunnel
       run: |
         (New-Object -ComObject shell.application).toggleDesktop()
-        Start-Job { ngrok tcp 3389 }
-        Start-Sleep 10
-        $url=(Invoke-RestMethod -Uri "http://localhost:4040/api/tunnels").tunnels[0].public_url.Substring(6)
-        while(1) { echo "`n---------------`nRDP: $($url)`nUSERNAME: runneradmin`nPASSWORD: $($Env:RDP_PASSWORD)"; start-sleep 5 }
-    - uses: actions/upload-artifact@v7
-      if: ${{ always() }}
-      with:
-        name: MyArtifact
-        path: |
-          artifact/
-          !artifact/PUT_ARTIFACT_HERE
-        if-no-files-found: ignore
+        Start-Process -NoNewWindow ssh -ArgumentList "-p 443 -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -R0:localhost:3389 tcp@a.pinggy.io" -RedirectStandardOutput tunnel.txt -RedirectStandardError err.txt
+        Start-Sleep 8
+        while(1) {
+          echo "`n==============================="
+          Get-Content tunnel.txt
+          echo "USERNAME: runneradmin"
+          echo "PASSWORD: $($Env:RDP_PASSWORD)"
+          echo "==============================="
+          start-sleep 15
+        }
